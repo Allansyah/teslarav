@@ -14,21 +14,23 @@ class EmployeeController extends Controller
 
     public function index()
     {
-        // Data penduduk seperti sebelumnya
         $data = Employee::with(['province', 'kabupaten', 'kecamatan'])->get();
 
-        // Data ringkasan per kabupaten/kota
         $summary = DB::table('kabupatens')
+            ->leftJoin('kecamatans', 'kecamatans.kabupaten_id', '=', 'kabupatens.id')
+            ->leftJoin('orangons', 'orangons.kabupaten_id', '=', 'kabupatens.id')
             ->select(
                 'kabupatens.id',
                 'kabupatens.nama as kabupaten_nama',
-                DB::raw('(SELECT COUNT(*) FROM kecamatans WHERE kecamatans.kabupaten_id = kabupatens.id) as jumlah_kecamatan'),
-                DB::raw('(SELECT COUNT(*) FROM orangons WHERE orangons.kabupaten_id = kabupatens.id) as jumlah_penduduk')
+                DB::raw('COUNT(DISTINCT kecamatans.id) as jumlah_kecamatan'),
+                DB::raw('COUNT(DISTINCT orangons.id) as jumlah_penduduk')
             )
+            ->groupBy('kabupatens.id', 'kabupatens.nama')
             ->get();
 
         return view('dataupd', compact('data', 'summary'));
     }
+
 
 
     public function tampilkan($id)

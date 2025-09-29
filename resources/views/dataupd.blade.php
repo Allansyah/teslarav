@@ -66,6 +66,38 @@
                 </tbody>
             </table>
         </div>
+
+
+        <h3 class="mt-5">Ringkasan Penduduk per Kabupaten/Kota</h3>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover mt-2">
+        <thead class="table-secondary">
+            <tr>
+                <th>#</th>
+                <th>Nama Kabupaten/Kota</th>
+                <th>Jumlah Kecamatan</th>
+                <th>Jumlah Penduduk</th>
+            </tr>
+        </thead>
+        <tbody>
+            @php $noSummary = 1; @endphp
+            @foreach($summary as $sum)
+                <tr>
+                    <td>{{ $noSummary++ }}</td>
+                    <td>{{ $sum->kabupaten_nama }}</td>
+                    <td>{{ $sum->jumlah_kecamatan }}</td>
+                    <td>{{ $sum->jumlah_penduduk }}</td>
+                </tr>
+            @endforeach
+            @if($summary->isEmpty())
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Belum ada data</td>
+                </tr>
+            @endif
+        </tbody>
+    </table>
+</div>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
